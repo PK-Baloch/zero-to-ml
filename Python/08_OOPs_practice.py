@@ -4,24 +4,22 @@
 # Class:
 # A class in python is a blueprint for creating objects.
 # Creating a class:
-#  class Student:
-#     name="Ali Hyder" 
+class Student:
+    name="Ali Hyder" 
 # Creating object:
-# s1=Student()             
-# print(s1.name)
-
-# class Student:
-#     name="Piyaro Khan"
-# s1=Student()
-# print(s1.name)
+s1=Student()             
+print(s1.name)
 
 # Constructor:
 # All classes have a function called __init__() , which is always executed when class is being initiated.
 
-# Creating a class:                               Creating an Object:
-#    class Student:                                  s1=Student("Ali Hyder")
-#     def __init__(self,full_name):                  print(s1.name)
-#        self.name=full_name 
+# Creating a class:                               
+class Student:                                 
+    def __init__(self,full_name):                  
+        self.name=full_name 
+#Creating an Object:
+s1=Student("Ali Hyder")    
+print(s1.name)
 
 # Default / Non Perametarized constructor:
 class Student:
@@ -93,13 +91,13 @@ print(s1.get_info())
 
 # Static Methods:
 #                Methods that don't use self perametor (work at class level)
-# class Student:
-#     @staticmethod        # Decorator
-#     def hello():
-#         print("hello guys")
+class Student:
+    @staticmethod        # Decorator
+    def hello():
+        print("hello guys")
 
-# s1=Student()
-# s1.hello()
+s1=Student()
+s1.hello()
 # Decorator:
 #           Decorator allow us to wrape an other function in order to extend the behavior of
 #           the wraped function without permenantly modefing it
@@ -108,17 +106,17 @@ print(s1.get_info())
 # 1.Abstraction:
 #               Hiding the implementation details of a class and showing only essential features to the user.
 # Example:
-# class Car:
-#     def __init__(self):
-#         self.accelerator=False  # hiding internal machanism of car 
-#         self.clutch=False
-#         self.Break=False
-#     def start(self):
-#         self.accelerator=True
-#         self.clutch=True
-#         print("Car started")
-# car1=Car() 
-# car1.start()                   # Giving only access to usefull features
+class Car:
+    def __init__(self):
+        self.accelerator=False  # hiding internal machanism of car 
+        self.clutch=False
+        self.Break=False
+    def start(self):
+        self.accelerator=True
+        self.clutch=True
+        print("Car started")
+car1=Car() 
+car1.start()                   # Giving only access to usefull features
 
 # Encapsulation:
 #               Wraping up data and methods into a single unit (object).
@@ -128,20 +126,20 @@ print(s1.get_info())
 # Creat Account class with 2 atteributes balance and account no
 # Creat method for debt , credit and printing balance
 
-# class Account:
-#     def __init__(self,bal,acc):
-#              self.balance=bal
-#              self.acc_no=acc
-#     def debt(self,amount):
-#          self.balance-=amount
-#          print("The amount of ",amount,"was debted from your account")
-#          print("Total Balance = ",self.get_balance())  
-#     def credit(self,amount):
-#          self.balance+=amount
-#          print("The amount of ",amount," was credited to your account")
-#          print("Total balance = ",self.get_balance())
-#     def get_balance(self):
-#          return self.balance 
-# acc1=Account(10000,12356)   
-# acc1.debt(1000)
-# acc1.credit(500)
+class Account:
+    def __init__(self,bal,acc):
+             self.balance=bal
+             self.acc_no=acc
+    def debt(self,amount):
+         self.balance-=amount
+         print("The amount of ",amount,"was debted from your account")
+         print("Total Balance = ",self.get_balance())  
+    def credit(self,amount):
+         self.balance+=amount
+         print("The amount of ",amount," was credited to your account")
+         print("Total balance = ",self.get_balance())
+    def get_balance(self):
+         return self.balance 
+acc1=Account(10000,12356)   
+acc1.debt(1000)
+acc1.credit(500)
